@@ -2,6 +2,8 @@
 
 A real-time multiplayer tic-tac-toe game playable in the browser.
 
+**Live:** [https://tic-tac-toe-dn48.onrender.com](https://tic-tac-toe-dn48.onrender.com)
+
 ## How to Play
 
 1. Open the game and click **Find Game** — the server puts you in a matchmaking queue.
