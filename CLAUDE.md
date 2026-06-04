@@ -97,6 +97,7 @@ Tests live in `game.test.js` and run with `node game.test.js` (custom runner, no
 | Skill | Location | When to use |
 |---|---|---|
 | Extensibility Check | `.claude/skills/extensibility-check/SKILL.md` | Before writing or modifying any code in `game.js`, `server.js`, or `matchmaking.js` |
+| Merge to Main | `.claude/skills/merge-to-main/SKILL.md` | When the user asks to merge, ship, or push to main |
 
 ---
 
