@@ -1,18 +1,56 @@
-const WINNING_LINES = [
-  [0, 1, 2], [3, 4, 5], [6, 7, 8],
-  [0, 3, 6], [1, 4, 7], [2, 5, 8],
-  [0, 4, 8], [2, 4, 6],
-];
+const defaultConfig = require('./config');
+
+function generateWinningLines(boardSize, winLength) {
+  const lines = [];
+  const N = boardSize;
+  const K = winLength;
+
+  for (let r = 0; r < N; r++) {
+    for (let c = 0; c <= N - K; c++) {
+      const line = [];
+      for (let i = 0; i < K; i++) line.push(r * N + c + i);
+      lines.push(line);
+    }
+  }
+
+  for (let c = 0; c < N; c++) {
+    for (let r = 0; r <= N - K; r++) {
+      const line = [];
+      for (let i = 0; i < K; i++) line.push((r + i) * N + c);
+      lines.push(line);
+    }
+  }
+
+  for (let r = 0; r <= N - K; r++) {
+    for (let c = 0; c <= N - K; c++) {
+      const line = [];
+      for (let i = 0; i < K; i++) line.push((r + i) * N + c + i);
+      lines.push(line);
+    }
+  }
+
+  for (let r = 0; r <= N - K; r++) {
+    for (let c = K - 1; c < N; c++) {
+      const line = [];
+      for (let i = 0; i < K; i++) line.push((r + i) * N + c - i);
+      lines.push(line);
+    }
+  }
+
+  return lines;
+}
 
 class TicTacToeGame {
-  constructor() {
-    this.board = Array(9).fill(null);
-    this.currentTurn = 'X';
+  constructor(cfg = defaultConfig) {
+    this.cfg = cfg;
+    this.board = Array(cfg.BOARD_SIZE ** 2).fill(null);
+    this.currentTurn = cfg.SYMBOLS[0];
     this.gameOver = false;
+    this.winningLines = generateWinningLines(cfg.BOARD_SIZE, cfg.WIN_LENGTH);
   }
 
   makeMove(cellIndex) {
-    if (this.gameOver || cellIndex < 0 || cellIndex > 8 || this.board[cellIndex] !== null) {
+    if (this.gameOver || cellIndex < 0 || cellIndex >= this.cfg.BOARD_SIZE ** 2 || this.board[cellIndex] !== null) {
       return { valid: false };
     }
 
@@ -25,7 +63,8 @@ class TicTacToeGame {
     if (winner || isDraw) {
       this.gameOver = true;
     } else {
-      this.currentTurn = this.currentTurn === 'X' ? 'O' : 'X';
+      const symbols = this.cfg.SYMBOLS;
+      this.currentTurn = symbols[(symbols.indexOf(this.currentTurn) + 1) % symbols.length];
     }
 
     return { valid: true, symbol, winner, isDraw, board: [...this.board] };
@@ -36,10 +75,9 @@ class TicTacToeGame {
   }
 
   _checkWinner() {
-    for (const [a, b, c] of WINNING_LINES) {
-      if (this.board[a] && this.board[a] === this.board[b] && this.board[a] === this.board[c]) {
-        return this.board[a];
-      }
+    for (const line of this.winningLines) {
+      const first = this.board[line[0]];
+      if (first && line.every((i) => this.board[i] === first)) return first;
     }
     return null;
   }
