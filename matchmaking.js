@@ -18,7 +18,8 @@ function addToQueue(socket, io) {
     const opponent = waitingQueue.shift();
 
     const roomId = randomUUID();
-    const [symbolA, symbolB] = Math.random() < 0.5 ? ['X', 'O'] : ['O', 'X'];
+    const symbols = Math.random() < 0.5 ? [...config.SYMBOLS] : [...config.SYMBOLS].reverse();
+    const [symbolA, symbolB] = symbols;
 
     const game = new TicTacToeGame(config);
 
