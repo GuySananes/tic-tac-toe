@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
   <h1>Tic Tac Toe</h1>
 
   <button id="find-game-btn">Find Game <span class="spinner" aria-hidden="true"></span></button>
@@ -28,6 +29,19 @@
   <button id="play-again-btn" hidden>Play Again</button>
 
   <script src="/socket.io/socket.io.js"></script>
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light') document.body.classList.add('light');
+      const btn = document.getElementById('theme-toggle');
+      btn.textContent = saved === 'light' ? '☀️' : '🌙';
+      btn.addEventListener('click', function () {
+        const isLight = document.body.classList.toggle('light');
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        btn.textContent = isLight ? '☀️' : '🌙';
+      });
+    })();
+  </script>
   <script src="client.js"></script>
 </body>
 </html>

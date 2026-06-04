@@ -9,9 +9,36 @@
   --cell-size: min(100px, calc((100vw - 48px) / 3));
   --color-x: #4f9cf9;
   --color-o: #f96b6b;
+
+  /* Dark theme (default) */
   --color-bg: #0f1117;
+  --color-text: #e8eaf0;
+  --color-heading: #ffffff;
+  --color-status: #9da3b4;
   --color-cell: #1a1d2e;
+  --color-cell-hover: #252840;
   --color-border: #2e3347;
+  --color-btn-secondary-bg: #2e3347;
+  --color-btn-secondary-text: #e8eaf0;
+  --color-btn-secondary-hover: #3a4060;
+  --color-btn-disabled-bg: #2e3347;
+  --color-btn-disabled-text: #5a6070;
+}
+
+/* Light theme */
+body.light {
+  --color-bg: #f0f2f8;
+  --color-text: #1a1d2e;
+  --color-heading: #0f1117;
+  --color-status: #5a6070;
+  --color-cell: #ffffff;
+  --color-cell-hover: #e4e8f5;
+  --color-border: #c5cae0;
+  --color-btn-secondary-bg: #dde1f0;
+  --color-btn-secondary-text: #1a1d2e;
+  --color-btn-secondary-hover: #c8ceea;
+  --color-btn-disabled-bg: #c5cae0;
+  --color-btn-disabled-text: #8890a8;
 }
 
 body {
@@ -22,22 +49,43 @@ body {
   justify-content: center;
   gap: clamp(16px, 4vw, 24px);
   background: var(--color-bg);
-  color: #e8eaf0;
+  color: var(--color-text);
   font-family: 'Segoe UI', system-ui, sans-serif;
   padding: 16px;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 h1 {
   font-size: clamp(1.8rem, 6vw, 2.5rem);
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: #ffffff;
+  color: var(--color-heading);
+}
+
+/* ── Theme toggle ── */
+#theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  background: var(--color-cell);
+  color: var(--color-text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  line-height: 1;
 }
 
 /* ── Status ── */
 #status {
   font-size: clamp(0.95rem, 3vw, 1.1rem);
-  color: #9da3b4;
+  color: var(--color-status);
   min-height: 1.5em;
   text-align: center;
   transition: color 0.3s ease;
@@ -82,7 +130,7 @@ h1 {
 .cell:nth-child(3n)  { border-right: none; }
 .cell:nth-child(n+7) { border-bottom: none; }
 
-.cell:not([data-symbol]):hover { background: #252840; }
+.cell:not([data-symbol]):hover { background: var(--color-cell-hover); }
 .cell:disabled { cursor: default; }
 
 /* Symbol colors */
@@ -135,14 +183,14 @@ h1 {
 #find-game-btn:active { transform: translateY(0); }
 
 #find-game-btn:disabled {
-  background: var(--color-border);
-  color: #5a6070;
+  background: var(--color-btn-disabled-bg);
+  color: var(--color-btn-disabled-text);
   cursor: default;
   transform: none;
 }
 
-#play-again-btn { background: #2e3347; color: #e8eaf0; }
-#play-again-btn:hover  { background: #3a4060; transform: translateY(-1px); }
+#play-again-btn { background: var(--color-btn-secondary-bg); color: var(--color-btn-secondary-text); }
+#play-again-btn:hover  { background: var(--color-btn-secondary-hover); transform: translateY(-1px); }
 #play-again-btn:active { transform: translateY(0); }
 
 /* ── Spinner ── */
