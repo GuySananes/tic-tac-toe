@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|Create",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node game.test.js",
+            "description": "Run game tests after any edit to game.js or game.test.js"
+          }
+        ]
+      }
+    ]
+  }
+}
