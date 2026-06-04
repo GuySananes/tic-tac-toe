@@ -1,5 +1,6 @@
 const { randomUUID } = require('crypto');
 const TicTacToeGame = require('./game');
+const config = require('./config');
 
 const waitingQueue = [];
 const activeGames = new Map(); // roomId -> { game, players: { X: socket, O: socket } }
@@ -17,9 +18,10 @@ function addToQueue(socket, io) {
     const opponent = waitingQueue.shift();
 
     const roomId = randomUUID();
-    const [symbolA, symbolB] = Math.random() < 0.5 ? ['X', 'O'] : ['O', 'X'];
+    const symbols = Math.random() < 0.5 ? [...config.SYMBOLS] : [...config.SYMBOLS].reverse();
+    const [symbolA, symbolB] = symbols;
 
-    const game = new TicTacToeGame();
+    const game = new TicTacToeGame(config);
 
     activeGames.set(roomId, {
       game,

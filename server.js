@@ -3,6 +3,7 @@ const http = require('http');
 const { Server } = require('socket.io');
 const path = require('path');
 const { addToQueue, handleDisconnect, activeGames, socketRooms } = require('./matchmaking');
+const config = require('./config');
 
 const app = express();
 const server = http.createServer(app);
@@ -18,7 +19,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('make-move', (index) => {
-    if (!Number.isInteger(index) || index < 0 || index > 8) return;
+    if (!Number.isInteger(index) || index < 0 || index >= config.BOARD_SIZE ** 2) return;
 
     const roomId = socketRooms.get(socket.id);
     if (!roomId) return;

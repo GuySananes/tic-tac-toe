@@ -79,6 +79,26 @@ test('full board with no winner correctly reports a draw', () => {
   assert.strictEqual(last.winner, null);
 });
 
+// 6. Config-driven board size
+test('board size derives from config — 4x4 board has 16 cells', () => {
+  const game = new TicTacToeGame({ BOARD_SIZE: 4, WIN_LENGTH: 4, SYMBOLS: ['X', 'O'] });
+  assert.strictEqual(game.getState().board.length, 16);
+});
+
+// 7. Config-driven win detection on a non-default board
+test('win detection works on a 4x4 board with win length 4', () => {
+  const game = new TicTacToeGame({ BOARD_SIZE: 4, WIN_LENGTH: 4, SYMBOLS: ['X', 'O'] });
+  // X plays top row: 0,1,2,3 — O plays bottom row: 12,13,14 (interleaved)
+  game.makeMove(0);  // X
+  game.makeMove(12); // O
+  game.makeMove(1);  // X
+  game.makeMove(13); // O
+  game.makeMove(2);  // X
+  game.makeMove(14); // O
+  const result = game.makeMove(3); // X wins top row
+  assert.strictEqual(result.winner, 'X');
+});
+
 console.log('\nTic-Tac-Toe Game Tests');
 console.log('======================');
 // (tests already ran above via test())
